@@ -26,6 +26,20 @@ Already installed? Go to **Settings → Updates & Version → Check for updates 
 
 Orbit can read Windows accessibility controls and recognize text in screenshots. For repeated buttons, include the row label as well as the button name. For a document, open it at the starting page. Screenshots can miss small text, and some apps expose few readable controls. Double-check important figures and destinations.
 
+## Build a game with Orbit
+
+Start with what you want the player to **do**. Give Orbit an existing project folder if you have one. Mention the engine if you care which one it uses.
+
+> I want a hillside delivery game. Let me steer a bike, take shortcuts and earn time for clean deliveries. Make the first route playable, explain the controls and check that restarting resets the clock.
+
+> Add traffic to that route. Keep my steering settings and test what happens if I collide just as the timer expires.
+
+For a new 2D Windows project, Orbit can write original Rust gameplay into a dependency-free project. The project includes a fixed 60 Hz simulation, keyboard input, drawing functions, restart, a design file and a 600-step rendering check. Building and testing require the Rust toolchain. Ask Orbit to explain the tests and show how to change one mechanic. The rendering check can catch a blank frame sequence or a crash. It cannot judge whether a game feels good.
+
+For existing projects, Orbit can inspect the folder, edit source and help diagnose problems. Try “Show me how to turn these three market stalls into reusable pieces. Explain the pivot, collision shape and which colors to expose.” In Unity that might be a prefab with variants, in Unreal a Blueprint Actor, and in Godot a reusable scene.
+
+Project review flags potential problems with file and line references, including empty Unity script references, missing Godot resource paths and repeated scene searches inside frame callbacks. These are leads to investigate. Native editor builds, binary asset changes, playtesting and performance measurements depend on the tools installed on your PC. Ask for measured frame times on the same scene before and after a change.
+
 ## Follow a task
 
 - **Inspect** the steps in chat to see results, timing and errors. **Activity → Tools** shows the available tools.
