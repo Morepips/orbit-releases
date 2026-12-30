@@ -40,6 +40,17 @@ For existing projects, Orbit can inspect the folder, edit source and help diagno
 
 Project review flags potential problems with file and line references, including empty Unity script references, missing Godot resource paths and repeated scene searches inside frame callbacks. These are leads to investigate. Native editor builds, binary asset changes, playtesting and performance measurements depend on the tools installed on your PC. Ask for measured frame times on the same scene before and after a change.
 
+### Make a 3D prototype
+
+> I’m new to Unity. Make a 3D mountain courier route with two deliveries, a checkpoint and a patrolling guard. Give me 45 seconds and add five more for each delivery. Test the route and show me how to replace the checkpoint with a beacon.
+
+Name **Unity 6** or **Unreal Engine 5** and give Orbit a new folder or a trusted project root. Orbit can add a separate stage with an editable map, Rust gameplay and the engine code to display it. It checks walking routes, tests movement and objectives, and builds a Windows x64 library. Building runs project code and requires Rust with the MSVC toolchain and Windows SDK. Close the editor before rebuilding.
+
+- **Unity** — Open the project and choose **Orbit → New playable scene**. Select Orbit Stage and assign a centered beacon prefab to Visuals element 4. Press Play.
+- **Unreal** — Build the OrbitStage C++ plugin with the Unreal toolchain. Place an Orbit Stage Actor at the origin in a new lit level. Use a GameMode without a default pawn. Set Visuals element 4 to a beacon mesh on the actor or a Blueprint child. Press Play.
+
+Move with WASD, sprint with Shift, jump with Space and restart with R. Collect all the tokens and reach the exit. Open `OrbitGameplay/GAME.md` for the design and visual slots. Ask Orbit to change one rule at a time and add a test for it. Check the camera, materials, controls and frame times in your editor. The Rust tests cover gameplay and frame data only.
+
 ## Follow a task
 
 - **Inspect** the steps in chat to see results, timing and errors. **Activity → Tools** shows the available tools.
